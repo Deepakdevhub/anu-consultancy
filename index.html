@@ -39,7 +39,15 @@
     <nav id="navbar">
         <div class="nav-container">
             <a href="#" class="logo">Anu Consultancy</a>
-            <ul class="nav-links">
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#demos">Live Demos</a></li>
                 <li><a href="#pricing">Pricing</a></li>
@@ -48,6 +56,9 @@
             </ul>
         </div>
     </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
 
     <!-- Hero Section -->
     <section class="hero" id="home">

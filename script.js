@@ -1,3 +1,49 @@
+// ==================== MOBILE HAMBURGER MENU ====================
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+const mobileOverlay = document.getElementById('mobileOverlay');
+const navLinksItems = document.querySelectorAll('.nav-links a');
+
+// Toggle mobile menu
+function toggleMobileMenu() {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+    mobileOverlay.classList.toggle('active');
+
+    // Prevent body scroll when menu is open
+    if (navLinks.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+    }
+}
+
+// Close mobile menu
+function closeMobileMenu() {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+    mobileOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Event listeners
+hamburger.addEventListener('click', toggleMobileMenu);
+mobileOverlay.addEventListener('click', closeMobileMenu);
+
+// Close menu when clicking on a link
+navLinksItems.forEach(link => {
+    link.addEventListener('click', () => {
+        closeMobileMenu();
+    });
+});
+
+// Close menu on escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        closeMobileMenu();
+    }
+});
+
 // ==================== NAVIGATION SCROLL EFFECT ====================
 const navbar = document.getElementById('navbar');
 
@@ -33,7 +79,7 @@ let ticking = false;
 
 function updateParallax() {
     const scrollY = window.scrollY;
-    
+
     // Float hero elements
     const floatingElements = document.querySelectorAll('.floating-element');
     floatingElements.forEach((element, index) => {
@@ -41,25 +87,25 @@ function updateParallax() {
         const yPos = -(scrollY * speed);
         element.style.transform = `translateY(${yPos}px)`;
     });
-    
+
     // Parallax project cards
     const projectCards = document.querySelectorAll('.project-card');
     projectCards.forEach((card, index) => {
         const rect = card.getBoundingClientRect();
         const scrollPercent = (window.innerHeight - rect.top) / window.innerHeight;
-        
+
         if (scrollPercent > 0 && scrollPercent < 1) {
             const yPos = (scrollPercent - 0.5) * 20;
             card.style.transform = `translateY(${yPos}px)`;
         }
     });
-    
+
     ticking = false;
 }
 
 window.addEventListener('scroll', () => {
     lastScrollY = window.scrollY;
-    
+
     if (!ticking) {
         window.requestAnimationFrame(() => {
             updateParallax();
@@ -74,11 +120,11 @@ const trailLength = 10;
 
 document.addEventListener('mousemove', (e) => {
     cursorTrail.push({ x: e.clientX, y: e.clientY, time: Date.now() });
-    
+
     if (cursorTrail.length > trailLength) {
         cursorTrail.shift();
     }
-    
+
     // Add subtle glow effect on interactive elements
     const target = e.target;
     if (target.matches('a, button, .project-card, .pricing-card, .framework-logo')) {
@@ -94,16 +140,16 @@ pricingCards.forEach(card => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        
+
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-        
+
         const rotateX = (y - centerY) / 10;
         const rotateY = (centerX - x) / 10;
-        
+
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
     });
-    
+
     card.addEventListener('mouseleave', () => {
         card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
     });
@@ -134,7 +180,7 @@ frameworkLogos.forEach(logo => {
     logo.addEventListener('mouseenter', () => {
         frameworksTrack.style.animationPlayState = 'paused';
     });
-    
+
     logo.addEventListener('mouseleave', () => {
         frameworksTrack.style.animationPlayState = 'running';
     });
@@ -149,32 +195,32 @@ const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY_HERE';
 
 contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+
     const formData = new FormData(contactForm);
     formData.append('access_key', WEB3FORMS_ACCESS_KEY);
-    
+
     // Show loading state
     const submitButton = contactForm.querySelector('button[type="submit"]');
     const originalButtonText = submitButton.textContent;
     submitButton.textContent = 'Sending...';
     submitButton.disabled = true;
-    
+
     try {
         // Web3Forms API endpoint
         const response = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
             body: formData
         });
-        
+
         const data = await response.json();
-        
+
         if (data.success) {
             // Success
             formStatus.textContent = '✨ Message sent successfully! We\'ll get back to you soon.';
             formStatus.className = 'form-status success';
             formStatus.style.display = 'block';
             contactForm.reset();
-            
+
             // Add celebration animation
             createCelebration();
         } else {
@@ -192,7 +238,7 @@ contactForm.addEventListener('submit', async (e) => {
         // Reset button
         submitButton.textContent = originalButtonText;
         submitButton.disabled = false;
-        
+
         // Hide status after 5 seconds
         setTimeout(() => {
             formStatus.style.display = 'none';
@@ -212,7 +258,7 @@ function createCelebration() {
     celebrationContainer.style.pointerEvents = 'none';
     celebrationContainer.style.zIndex = '9999';
     document.body.appendChild(celebrationContainer);
-    
+
     for (let i = 0; i < 50; i++) {
         const particle = document.createElement('div');
         particle.style.position = 'absolute';
@@ -225,7 +271,7 @@ function createCelebration() {
         particle.style.animation = `celebrationFloat ${1 + Math.random() * 2}s ease-out forwards`;
         celebrationContainer.appendChild(particle);
     }
-    
+
     // Add animation keyframes
     if (!document.querySelector('#celebration-animation')) {
         const style = document.createElement('style');
@@ -244,7 +290,7 @@ function createCelebration() {
         `;
         document.head.appendChild(style);
     }
-    
+
     setTimeout(() => {
         celebrationContainer.remove();
     }, 3000);
@@ -254,7 +300,7 @@ function createCelebration() {
 function typeWriter(element, text, speed = 50) {
     let i = 0;
     element.textContent = '';
-    
+
     function type() {
         if (i < text.length) {
             element.textContent += text.charAt(i);
@@ -262,7 +308,7 @@ function typeWriter(element, text, speed = 50) {
             setTimeout(type, speed);
         }
     }
-    
+
     type();
 }
 
@@ -335,7 +381,7 @@ if ('IntersectionObserver' in window) {
             }
         });
     });
-    
+
     document.querySelectorAll('img[data-src]').forEach(img => {
         imageObserver.observe(img);
     });
@@ -348,7 +394,7 @@ const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLe
 document.addEventListener('keydown', (e) => {
     konamiCode.push(e.key);
     konamiCode = konamiCode.slice(-10);
-    
+
     if (konamiCode.join(',') === konamiSequence.join(',')) {
         activateEasterEgg();
     }
@@ -356,7 +402,7 @@ document.addEventListener('keydown', (e) => {
 
 function activateEasterEgg() {
     document.body.style.animation = 'rainbow 2s infinite';
-    
+
     const style = document.createElement('style');
     style.textContent = `
         @keyframes rainbow {
@@ -365,7 +411,7 @@ function activateEasterEgg() {
         }
     `;
     document.head.appendChild(style);
-    
+
     setTimeout(() => {
         document.body.style.animation = '';
         style.remove();
